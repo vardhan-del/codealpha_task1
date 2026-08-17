@@ -1,0 +1,20 @@
+{% extends 'reports/base.html' %}
+{% block title %}Report List | Robotics{% endblock %}
+{% block subtitle %}Browse all saved report submissions.{% endblock %}
+
+{% block content %}
+    <div class="card">
+        {% if reports %}
+            <ul style="padding-left: 1.25rem; margin: 0; color: var(--muted);">
+                {% for report in reports %}
+                    <li style="margin-bottom: 1rem;">
+                        <a href="{% url 'report_detail' report_id=report.id %}" class="button" style="padding:0.7rem 1rem; font-size:0.95rem; text-decoration:none;">{{ report.title }}</a>
+                        <span style="margin-left: 1rem; color: var(--muted);">{{ report.student_name }} · {{ report.get_topic_display }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No reports have been created yet. Start by writing one.</p>
+        {% endif %}
+    </div>
+{% endblock %}

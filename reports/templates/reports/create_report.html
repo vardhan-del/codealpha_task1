@@ -1,0 +1,13 @@
+{% extends 'reports/base.html' %}
+{% block title %}Create Report | Robotics{% endblock %}
+{% block subtitle %}Enter the report data and content.{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create Report</button>
+        </form>
+    </div>
+{% endblock %}

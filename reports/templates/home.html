@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Robotics Report Generator</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'reports/css/styles.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Robotics Research Report Generator</h1>
+                <p>Create and generate your robotics research report.</p>
+            </div>
+            <a class="button" href="{% url 'create_report' %}">Create New Report</a>
+        </header>
+
+        <div class="card">
+            <p>Use the form to build a research report on robotics in healthcare, manufacturing, autonomous vehicles, or service robots.</p>
+        </div>
+
+        {% if reports %}
+            <div class="card">
+                <h2>Recent Reports</h2>
+                <ul style="padding-left: 1.25rem; margin: 0; color: var(--muted);">
+                    {% for report in reports %}
+                        <li style="margin-bottom: 0.75rem;">
+                            <a class="button" style="padding:0.6rem 1rem; font-size:0.95rem; text-decoration:none;" href="{% url 'report_detail' report_id=report.id %}">{{ report.title }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <footer>
+            Robotics report project built with Django.
+        </footer>
+    </div>
+</body>
+
+</html>

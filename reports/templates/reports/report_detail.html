@@ -1,0 +1,34 @@
+{% extends 'reports/base.html' %}
+{% block title %}{{ report.title }} | Robotics{% endblock %}
+{% block subtitle %}Review your completed robotics research report here.{% endblock %}
+
+{% block content %}
+    <div class="card report-meta">
+        <p><strong>Student:</strong> {{ report.student_name }}</p>
+        <p><strong>Roll Number:</strong> {{ report.roll_number }}</p>
+        <p><strong>Topic:</strong> {{ report.get_topic_display }}</p>
+        <p><strong>Word Count:</strong> {{ word_count }}</p>
+    </div>
+
+    {% if word_count >= 1500 and word_count <= 2000 %}
+        <div class="notice success">✓ Report meets the word-count requirement.</div>
+    {% else %}
+        <div class="notice warning">⚠ Report must contain between 1500 and 2000 words.</div>
+    {% endif %}
+
+    <div style="margin-top: 1.25rem;">
+        <a class="button" href="{% url 'report_pdf' report_id=report.id %}">Download PDF</a>
+    </div>
+
+    <hr>
+
+    <div class="card">
+        <h2>Report</h2>
+        <div class="report-text">{{ report.content|linebreaks }}</div>
+    </div>
+
+    <div class="card">
+        <h2>References</h2>
+        <div class="report-text">{{ report.references|linebreaks }}</div>
+    </div>
+{% endblock %}

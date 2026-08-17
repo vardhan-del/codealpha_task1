@@ -1,0 +1,26 @@
+{% extends 'reports/base.html' %}
+{% block title %}Home | Robotics Reports{% endblock %}
+{% block subtitle %}Create or review robotics research reports.{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>Use this project to write a research report on robotics in healthcare, manufacturing, autonomous vehicles, or service robots.</p>
+        <a class="button" href="{% url 'create_report' %}">Start New Report</a>
+    </div>
+
+    <div class="card">
+        <h2>Latest Reports</h2>
+        {% if reports %}
+            <ul style="padding-left: 1.25rem; margin: 0; color: var(--muted);">
+                {% for report in reports %}
+                    <li style="margin-bottom: 0.75rem;">
+                        <a class="button" style="padding:0.6rem 1rem; font-size:0.95rem; text-decoration:none;" href="{% url 'report_detail' report_id=report.id %}">{{ report.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No reports are available yet. Create one to get started.</p>
+        {% endif %}
+    </div>
+{% endblock %}

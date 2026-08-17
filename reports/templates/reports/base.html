@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Robotics Report Generator{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'reports/css/styles.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Robotics Report Generator</h1>
+                <p>{% block subtitle %}Create, review, and export robotics research reports.{% endblock %}</p>
+            </div>
+            <div class="page-actions">
+                <a class="button" href="{% url 'home' %}">Home</a>
+                <a class="button" href="{% url 'create_report' %}">Create</a>
+                <a class="button" href="{% url 'report_list' %}">Reports</a>
+            </div>
+        </header>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer>
+            Robotics report project built with Django.
+        </footer>
+    </div>
+</body>
+
+</html>
