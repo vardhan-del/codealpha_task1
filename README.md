@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Robotics Project
 
 A Django web application for creating, managing, and exporting robotics-related student reports.
@@ -129,3 +130,7 @@ http://127.0.0.1:8000/reports/
 ## License
 
 This project is for educational and personal use.
+=======
+# codealpha_task1
+Robotics Project
+>>>>>>> feabf7920cf1ab4bf7943a11b9d2c702f33951ca
